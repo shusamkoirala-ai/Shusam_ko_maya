@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sonika 💖</title>
+<style>
+/* ========== BODY & BACKGROUND ========== */
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffd6e7, #ffe6f2, #fff0f7);
+  transition: background 0.5s;
+  position: relative;
+}
+
+/* ========== CARD ========== */
+.card {
+  background: #ffffffee;
+  padding: 40px;
+  border-radius: 30px;
+  box-shadow: 0 15px 50px rgba(255,150,190,0.4);
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  max-width: 90vw;
+}
+
+/* ========== HEADER ========== */
+h1 {
+  color: #ff5fa2;
+  font-size: 2em;
+  margin-bottom: 20px;
+}
+
+/* ========== BUTTONS ========== */
+button {
+  padding: 18px 36px;
+  font-size: 22px; /* bigger for mobile */
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.2s;
+}
+
+#yes {
+  background: #ff8fc4;
+  color: white;
+  position: relative;
+  z-index: 5;
+}
+
+.noBtn {
+  background: #eee;
+  position: absolute;
+}
+
+/* ========== FINAL MESSAGE ========== */
+#final {
+  display: none;
+  font-size: 48px;
+  font-weight: 900;
+  color: #ff3c95;
+  text-align: center;
+  z-index: 20;
+}
+
+/* ========== HEARTS, FLOWERS, BALLOONS ========== */
+.floating {
+  position: absolute;
+  font-size: 30px;
+  animation: float 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  from { transform: translateY(110vh); opacity: 1; }
+  to { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* ========== FLOWERS/Bouquets animation ========== */
+.bouquet {
+  position: absolute;
+  font-size: 36px;
+  animation: fall 5s linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 1; }
+}
+
+/* ========== CHAOS SHAKE ========== */
+.shake {
+  animation: shake 0.2s;
+}
+
+@keyframes shake {
+  0% { transform: translate(0,0); }
+  25% { transform: translate(5px,-5px); }
+  50% { transform: translate(-5px,5px); }
+  75% { transform: translate(5px,5px); }
+  100% { transform: translate(0,0); }
+}
+</style>
+</head>
+<body>
+
+<!-- CARD -->
+<div class="card" id="card">
+  <h1>Sonika… will you be my Valentine? 🥺💖</h1>
+  <button id="yes">YES 💕</button>
+  <button class="noBtn" id="no">No 🙄</button>
+</div>
+
+<!-- FINAL MESSAGE -->
+<div id="final">
+  💘 FINALLY SHUSAM IS LOVED BY SONIKA, YEAHHHHHH 😚👆😚👆😚👆😚👆😚👆😚👆😚 I LOVE YOUUUUUU GUUUUUUUU💗💗💗💗💗💗💗 💘
+</div>
+
+<script>
+/* ========== ELEMENTS ========== */
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const card = document.getElementById("card");
+const final = document.getElementById("final");
+
+let chaosLevel = 0;
+let yesScale = 1;
+
+/* ---------- GUILT MESSAGES ---------- */
+const guiltTexts = [
+  "wait 😭",
+  "are you sureeee? 🥺",
+  "I'll share my fries 🍟",
+  "My friends already know 😳",
+  "Don't break my heart 💔",
+  "This button refuses rejection 😈",
+  "just press YES already 😂"
+];
+
+/* ---------- HELPER FUNCTIONS ---------- */
+function randomPos(el){
+  el.style.left = Math.random()*(window.innerWidth-120) + "px";
+  el.style.top  = Math.random()*(window.innerHeight-60) + "px";
+}
+
+function growYes(){
+  yesScale += 0.25;
+  yes.style.transform = `scale(${yesScale})`;
+  if(yesScale > 6){
+    yes.style.position="fixed";
+    yes.style.left="0";
+    yes.style.top="0";
+    yes.style.width="100vw";
+    yes.style.height="100vh";
+    yes.style.fontSize="50px";
+    yes.innerText="YES 💕 CLICK ME";
+  }
+}
+
+function createFloating(icon){
+  const f = document.createElement("div");
+  f.className = "floating";
+  f.innerHTML = icon;
+  f.style.left = Math.random()*100 + "vw";
+  f.style.fontSize = (24+Math.random()*20)+"px";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),8000);
+}
+
+/* ---------- NO BUTTON CHAOS ---------- */
+function chaos(){
+  chaosLevel++;
+  growYes();
+  randomPos(no);
+  no.style.transform = `scale(${1 - chaosLevel*0.07})`;
+  card.classList.add("shake");
+  setTimeout(()=>card.classList.remove("shake"),200);
+
+  // spawn floating hearts/flowers
+  createFloating("💗");
+  createFloating("🌸");
+  createFloating("🎈");
+
+  // spawn extra fake no buttons
+  if(chaosLevel < 6){
+    const fake = no.cloneNode(true);
+    fake.className="noBtn";
+    fake.innerText="Nope 😈";
+    document.body.appendChild(fake);
+    randomPos(fake);
+    fake.addEventListener("mouseover", chaos);
+  }
+}
+
+no.addEventListener("mouseover", chaos);
+no.addEventListener("click", chaos);
+
+/* ---------- YES CLICKED ---------- */
+yes.addEventListener("click",()=>{
+  card.style.display="none";
+  final.style.display="block";
+  hearts();
+  confetti();
+  flowersAndBouquets();
+});
+
+/* ---------- HEARTS ---------- */
+function hearts(){
+  setInterval(()=>{
+    createFloating("💗");
+  },150);
+}
+
+/* ---------- CONFETTI ---------- */
+function confetti(){
+  for(let i=0;i<200;i++){
+    const c = document.createElement("div");
+    c.style.position="absolute";
+    c.style.width="8px";
+    c.style.height="8px";
+    c.style.background=`hsl(${Math.random()*360},100%,75%)`;
+    c.style.left=Math.random()*100+"vw";
+    c.style.top="-10px";
+    c.style.animation="fall 3s linear forwards";
+    document.body.appendChild(c);
+  }
+}
+
+/* ---------- FLOWERS & BOUQUETS ---------- */
+function flowersAndBouquets(){
+  setInterval(()=>{
+    createFloating("🌸");
+    createFloating("💐");
+    createFloating("🎈");
+  },200);
+}
+
+</script>
+
+</body>
+</html>
